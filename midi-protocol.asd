@@ -1,7 +1,7 @@
 (defsystem "midi-protocol"
   :version "0.1.0"
   :description "MIDI 1.0 event model and Standard MIDI File reader and writer for cl-stack"
-  :author "egao1980"
+  :author "Nikolai Matiushev"
   :license "MIT"
   :depends-on ("binary-protocol")
   :pathname "src"
