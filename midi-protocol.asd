@@ -16,7 +16,8 @@
   :in-order-to ((test-op (test-op "midi-protocol/tests"))))
 
 (defsystem "midi-protocol/tests"
-  :depends-on ("midi-protocol" "rove" "cl-stack-pathlib" "process-backend-uiop")
+  :depends-on ("midi-protocol" (:version "rove" "0.15.1") (:version "rove-fixtures" "0.1.2")
+               "cl-stack-pathlib" "process-backend-uiop")
   :pathname "tests"
   :serial t
   :components ((:file "package")
