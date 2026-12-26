@@ -13,6 +13,7 @@ mido must read it back to the same messages. See PROVENANCE.md.
 With --dump it instead reads Standard MIDI Files concatenated on stdin and
 prints, as one s-expression, what mido reads (the live cross-read test).
 """
+import io
 import struct
 import sys
 from fractions import Fraction
@@ -334,9 +335,13 @@ def generate():
 
 def dump():
     """Print (format division tracks) for each SMF concatenated on stdin."""
-    stream, out = sys.stdin.buffer, []
-    while stream.peek(1):
+    # Mido calls tell() while reading tracks, even when stdin is a pipe.
+    data = sys.stdin.buffer.read()
+    stream, out = io.BytesIO(data), []
+    while stream.tell() < len(data):
         out.append(f"({smf_sexp(MidiFile(file=stream))})")
+    # Isolated Python (-I) ignores PYTHONIOENCODING on Windows.
+    sys.stdout.reconfigure(encoding="utf-8", newline="\n")
     sys.stdout.write("(" + "\n ".join(out) + ")\n")
 
 
