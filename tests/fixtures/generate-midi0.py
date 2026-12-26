@@ -340,6 +340,8 @@ def dump():
     stream, out = io.BytesIO(data), []
     while stream.tell() < len(data):
         out.append(f"({smf_sexp(MidiFile(file=stream))})")
+    # Isolated Python (-I) ignores PYTHONIOENCODING on Windows.
+    sys.stdout.reconfigure(encoding="utf-8", newline="\n")
     sys.stdout.write("(" + "\n ".join(out) + ")\n")
 
 
